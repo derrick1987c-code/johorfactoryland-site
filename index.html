@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-l="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JohorFactoryLand.my</title>
+<meta name="claude:search" content="A bilingual Chinese and English property agent website for factories, land and commercial property for sale and rent across Johor, Malaysia. Visitors search and filter listings by sale or rent, type, category (light, medium or heavy industry; agricultural, commercial, industrial or residential land) and zone, browse industrial zones, read a buyer FAQ on stamp duty and deposits, and send an enquiry through WhatsApp. Navy, red and yellow colours with a cover card showing the agent photo and career milestones, like a real estate listing portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f3f7,#0e1424);--ink:light-dark(#191c1b,#eef0ec);--mute:light-dark(#5b605d,#a9b0ab);
+--navy:#16306f;--red:#d71920;--sig:#f7d117;--acc:light-dark(#16306f,#f7d117);
+--card:light-dark(#ffffff,#18213a);--line:light-dark(#d8dbe6,#2a3555);--soft:light-dark(#e6ebf6,#111a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","Archivo",system-ui,sans-serif;overflow-x:clip}
+html[data-l=zh] .en,html[data-l=en] .zh{display:none}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:"Archivo","Noto Sans SC",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:900}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin-bottom:6px}
+h3{font-size:18px;font-weight:700}
+p{margin:.4em 0}
+a{color:inherit}
+.sub{color:var(--mute);max-width:62ch}
+img,svg{max-width:100%}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--sig)}
+.bar{display:flex;align-items:center;gap:14px;max-width:1200px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1.1 "Archivo",sans-serif;margin-right:auto}
+.logo small{display:block;font:500 12px "Noto Sans SC",sans-serif;color:#b8c4e6}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 10px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:#ffffff1a}
+.lang{background:var(--sig);color:#1a1a12;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:700 14px "Archivo",sans-serif;cursor:pointer}
+@media(max-width:760px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--sig);color:#1a1a12}
+.btn.r{background:var(--red);color:#fff}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+/* hero */
+.hero{background:var(--navy);color:#f3f5f1;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,4vw,48px);align-items:end}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;border-radius:4px;font-size:14px;margin-bottom:14px}
+.hero .sub{color:#c9d2ec;font-size:17px;margin-top:14px}
+.search{background:#fff;color:#191c1b;border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:24px 0 clamp(28px,4vw,56px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.search label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:#5b605d;gap:4px}
+select,input,textarea{font:16px "Noto Sans SC",sans-serif;min-height:44px;border:1px solid #c9cedb;border-radius:10px;padding:8px 10px;background:#fff;color:#191c1b;width:100%}
+.search .btn{align-self:end}
+.art{display:block;width:100%;height:auto}
+/* zones */
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:24px}
+.zone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.zone:hover{border-color:var(--acc)}
+.zone b{font:800 18px "Archivo","Noto Sans SC",sans-serif}
+.zone span{color:var(--mute);font-size:15px}
+.zone i{font-style:normal;font-weight:700;color:var(--red);font-size:14px;margin-top:4px}
+/* listings */
+.lst{background:var(--soft)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:700 15px "Noto Sans SC",sans-serif;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fil select{width:auto;min-width:150px}
+.count{margin-left:auto;color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:38% minmax(0,1fr)}
+.thumb{position:relative;min-height:100%;background:#dfe6f5;cursor:pointer;border:0;padding:0}
+.thumb>svg,.thumb>img{position:absolute;inset:0}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;font-weight:700;font-size:13px;padding:3px 10px;border-radius:4px;color:#fff;background:var(--red)}
+.badge.rent{background:var(--navy)}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.loc{color:var(--mute);font-size:14px}
+.card h3{font-size:16px;line-height:1.35;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--soft);border-radius:8px;padding:4px 9px;font-size:13px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.acts .btn{min-height:44px;font-size:15px;padding:0 8px}
+.btn.ol{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.gr{background:#1fa855;color:#fff}
+#dlg{border:0;padding:0;border-radius:18px;width:min(640px,94vw);max-height:92vh;background:var(--navy);color:#fff}
+#dlg::backdrop{background:#0b1530cc}
+#dlg .x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;width:44px;height:44px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+#dlg .big{aspect-ratio:4/3;background:#0b1530}#dlg .big img,#dlg .big svg{width:100%;height:100%;object-fit:cover;display:block}
+#dlg .db{padding:18px 20px 22px}
+#dlg .dp{font:800 30px/1.1 "Archivo",sans-serif;color:var(--sig)}
+#dlg .dd{margin:0 0 12px;font-size:16px;color:#fff}
+#dlg .dt{color:#dfe5f5;margin:8px 0 14px;font-size:16px}
+#dlg table{color:#fff}#dlg th,#dlg td{border-color:#ffffff26;padding:10px 4px;vertical-align:top}#dlg th{color:#aab6d6;font-weight:500;width:40%}
+#dlg .btn{margin-top:16px;min-height:48px}
+@media(max-width:380px){.card{grid-template-columns:1fr}.thumb{aspect-ratio:16/10}}
+.price{font:800 26px/1.1 "Archivo",sans-serif;color:var(--acc);margin-top:4px}
+.price small{font-size:14px;font-weight:500;color:var(--mute)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.specs div{background:var(--soft);border-radius:8px;padding:6px 8px;font-size:14px}
+.specs small{display:block;color:var(--mute);font-size:13px}
+.card .btn{margin-top:auto;min-height:44px;font-size:15px}
+.zchip{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}.zchip button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;cursor:pointer}
+.nearmsg{background:#fff7d1;border:1px solid var(--sig);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:15px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:18px}.pager .pill[disabled]{opacity:.4}
+.empty{grid-column:1/-1;background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px);align-items:center}
+.pcard{background:var(--navy);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--sig);color:var(--navy);display:grid;place-items:center;font:900 34px "Archivo",sans-serif;object-fit:cover;object-position:50% 15%;border:3px solid var(--sig)}
+.pcard p{margin:2px 0;color:#c9d2ec}
+.pcard b{font:800 22px "Archivo",sans-serif;color:#fff}
+.ticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:16px}
+.ticks div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ticks b::before{content:"✓ ";color:var(--acc)}
+/* owners */
+.own{background:var(--navy);color:#fff}
+.own .sub{color:#c9d2ec}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:24px 0}
+.step{background:#ffffff12;border-radius:14px;padding:16px;border-top:4px solid var(--sig)}
+.step b{display:block;font-size:17px}
+.step p{color:#c9d2ec;font-size:15px}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style-position:inside}
+details>div{padding:0 16px 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+form label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.big{font:900 clamp(26px,5vw,38px) "Archivo",sans-serif;color:var(--acc);text-decoration:none}
+footer{background:#0c1a40;color:#c9d2ec;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.fab svg{width:30px;height:30px}
+[hidden]{display:none!important}
+.cover{background:#0f2458;border:2px solid var(--sig);border-radius:20px;padding:clamp(16px,3vw,24px);display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:16px 20px;align-items:center;margin-bottom:clamp(28px,4vw,56px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ph{position:relative;aspect-ratio:5/6;border-radius:14px;overflow:hidden;border:3px solid var(--sig);background:#22408a}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:#eef0f3}
+.ph>span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:#dfe6f5}
+.who b{display:block;font:900 clamp(24px,4vw,34px)/1.1 "Archivo",sans-serif;color:#fff}
+.who p{margin:4px 0 0;color:#c9d2ec;font-size:15px}
+.who .since{color:var(--sig);font-weight:700}
+.tl{grid-column:1/-1;list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline;background:#ffffff10;border-radius:10px;padding:8px 12px;font-size:15px;color:#eef0f8}
+.tl time{font:800 17px "Archivo",sans-serif;color:var(--sig)}
+.tl li.top{grid-column:1/-1;background:var(--red);color:#fff}
+.tl li.top time{color:#fff}
+.tl li.top span{font-weight:700}
+@media(max-width:420px){.cover{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#f7d117"/><path d="M5 27V15l7 4v-4l7 4v-4l7 4V7h3v20z" fill="#16306f"/></svg><span>JohorFactoryLand<span style="color:#f7d117">.my</span><small><span class="zh">柔佛工厂·土地</span><span class="en">Factories · Land</span></small></span></a>
+  <nav>
+   <a href="#listings"><span class="zh">房源</span><span class="en">Listings</span></a>
+   <a href="#zones"><span class="zh">区域</span><span class="en">Zones</span></a>
+   <a href="#owners"><span class="zh">业主委托</span><span class="en">For owners</span></a>
+   <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+   <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button">EN</button>
+ </div>
+</header>
+
+<section class="band hero" id="top">
+ <div class="in hgrid">
+  <div>
+   <span class="tag"><span class="zh">全柔佛 · 买卖与租赁</span><span class="en">All of Johor · Sale &amp; rent</span></span>
+   <h1><span class="zh">柔佛工厂、土地与商业产业</span><span class="en">Factories, land &amp; commercial property in Johor</span></h1>
+   <p class="sub"><span class="zh">从新山、巴西古当、士乃、古来到峇株巴辖、麻坡，帮你找到合适的厂房和地段，也帮业主卖得好、租得快。</span><span class="en">From JB, Pasir Gudang, Senai and Kulai to Batu Pahat and Muar: the right factory or plot for your business, and a faster sale or lease for owners.</span></p>
+   <form class="search" id="qs">
+    <label><span class="zh">买 / 租</span><span class="en">Buy / rent</span>
+     <select id="q-deal"><option value="all">—</option><option value="sale">出售 Sale</option><option value="rent">出租 Rent</option></select></label>
+    <label><span class="zh">类型</span><span class="en">Type</span>
+     <select id="q-type"><option value="all">—</option><option value="factory">工厂 Factory</option><option value="land">土地 Land</option><option value="commercial">商业 Commercial</option></select></label>
+    <label id="q-subw" hidden><span class="zh">细分</span><span class="en">Category</span>
+     <select id="q-sub"></select></label>
+    <label><span class="zh">区域</span><span class="en">Zone</span>
+     <select id="q-zone"><option value="all">—</option></select></label>
+    <button class="btn r" id="q-go" type="button"><span class="zh">搜索房源</span><span class="en">Search</span></button>
+   </form>
+  </div>
+  <div class="cover">
+   <div class="ph" id="photo"><img src="img/derrick.jpg" alt="Derrick Chai"></div>
+   <div class="who"><b>Derrick Chai</b><p>REN 13155 · <span class="zh">房产领导 Team Leader</span><span class="en">Team Leader</span></p><p class="since"><span class="zh">房地产经验 2012 年至今</span><span class="en">In real estate since 2012</span></p></div>
+   <ol class="tl" id="tl"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="zones">
+ <div class="in">
+  <h2><span class="zh">按区域找</span><span class="en">Find by zone</span></h2>
+  <p class="sub"><span class="zh">柔佛主要工业区，点一下就看该区的房源。</span><span class="en">Johor's main industrial areas. Tap one to see its listings.</span></p>
+  <div class="zones" id="zonelist"></div>
+ </div>
+</section>
+
+<section class="band lst" id="listings">
+ <div class="in">
+  <h2><span class="zh">最新房源</span><span class="en">Latest listings</span></h2>
+  <div class="fil">
+   <button class="pill" data-deal="all" aria-pressed="true" type="button"><span class="zh">全部</span><span class="en">All</span></button>
+   <button class="pill" data-deal="sale" aria-pressed="false" type="button"><span class="zh">出售</span><span class="en">For sale</span></button>
+   <button class="pill" data-deal="rent" aria-pressed="false" type="button"><span class="zh">出租</span><span class="en">For rent</span></button>
+   <div hidden>
+   <select id="f-type" aria-label="Type"><option value="all">全部类型 All types</option><option value="factory">工厂 Factory</option><option value="land">土地 Land</option><option value="commercial">商业 Commercial</option></select>
+   <select id="f-sub" aria-label="Category" hidden></select>
+   <select id="f-zone" aria-label="Zone"><option value="all">全部区域 All zones</option></select>
+   </div>
+   <span class="count" id="count"></span>
+  </div>
+  <p class="note"><span class="zh">精选有照片的房源。用上面的搜索或区域可以看全部房源，资料以最新确认为准。</span><span class="en">Featured listings with photos. Use the search or zones above to see every listing; details subject to confirmation.</span></p>
+  <p class="zchip" id="zchip" hidden></p><p class="nearmsg" id="near" hidden></p><div class="cards" id="cards"></div>
+<dialog id="dlg"><button class="x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">✕</button><div id="dlg-c"></div></dialog>
+  <div class="pager" id="pager"></div>
+  <p style="text-align:center;margin-top:18px"><button class="btn y" id="more" type="button"></button></p>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="in about">
+  <div class="pcard">
+   <img class="avatar" src="img/derrick.jpg" alt="Derrick Chai">
+   <div><b>Derrick Chai</b><p><span class="zh">注册房地产中介</span><span class="en">Real Estate Negotiator</span></p><p>REN 13155 · The Roof</p></div>
+  </div>
+  <div>
+   <h2><span class="zh">关于我</span><span class="en">About me</span></h2>
+   <p class="sub"><span class="zh">专注柔佛工厂、土地与商业产业的买卖和租赁。中文、英文都可以沟通，从找地、看厂到签约，一路跟进。</span><span class="en">I focus on factories, land and commercial property across Johor, for sale and for rent. I work in Chinese and English and follow through from search and viewing to signing.</span></p>
+   <div class="ticks">
+    <div><b><span class="zh">全柔佛覆盖</span><span class="en">All of Johor</span></b></div>
+    <div><b><span class="zh">中英双语服务</span><span class="en">Chinese &amp; English</span></b></div>
+    <div><b><span class="zh">买卖与租赁</span><span class="en">Sale &amp; lease</span></b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band own" id="owners">
+ <div class="in">
+  <h2><span class="zh">有工厂或地要卖、要租？</span><span class="en">Selling or leasing a factory or land?</span></h2>
+  <p class="sub"><span class="zh">交给我处理，从估价到签约的流程如下。</span><span class="en">Here is how I handle it, from pricing to signing.</span></p>
+  <div class="steps">
+   <div class="step"><b><span class="zh">市场估价</span><span class="en">Pricing</span></b><p><span class="zh">参考同区近期成交和租金，定出合理价格。</span><span class="en">Set a fair price from recent deals and rents nearby.</span></p></div>
+   <div class="step"><b><span class="zh">拍照上架</span><span class="en">Photos &amp; listing</span></b><p><span class="zh">整理图片和资料，放上网站与各大平台。</span><span class="en">Photos and details go on this site and major portals.</span></p></div>
+   <div class="step"><b><span class="zh">筛选与带看</span><span class="en">Screening &amp; viewings</span></b><p><span class="zh">先了解买家或租客需求，再安排看厂。</span><span class="en">Qualify buyers and tenants before arranging viewings.</span></p></div>
+   <div class="step"><b><span class="zh">谈判与签约</span><span class="en">Negotiation &amp; signing</span></b><p><span class="zh">协助谈条件，跟进律师、银行直到完成。</span><span class="en">Negotiate terms and follow up with lawyers and banks to completion.</span></p></div>
+  </div>
+  <a class="btn y wa" data-msg="你好 Derrick，我有工厂/地想委托出售或出租。Hi Derrick, I'd like to list my property." href="https://wa.me/60182829499"><span class="zh">WhatsApp 委托我</span><span class="en">List with me on WhatsApp</span></a>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="in">
+  <h2><span class="zh">常见问题</span><span class="en">FAQ</span></h2>
+  <p class="sub"><span class="zh">一般资讯，实际以律师、银行及最新政策为准。</span><span class="en">General information only. Confirm with your lawyer, bank and current rules.</span></p>
+  <details open><summary><span class="zh">买工厂要付多少印花税（MOT）？</span><span class="en">How much stamp duty (MOT) do I pay?</span></summary><div>
+   <div class="scroll"><table><thead><tr><th><span class="zh">房产价格</span><span class="en">Price band</span></th><th><span class="zh">税率</span><span class="en">Rate</span></th></tr></thead><tbody>
+    <tr><td><span class="zh">首 RM100,000</span><span class="en">First RM100,000</span></td><td>1%</td></tr>
+    <tr><td>RM100,001 – RM500,000</td><td>2%</td></tr>
+    <tr><td>RM500,001 – RM1,000,000</td><td>3%</td></tr>
+    <tr><td><span class="zh">超过 RM1,000,000 的部分</span><span class="en">Above RM1,000,000</span></td><td>4%</td></tr>
+   </tbody></table></div></div></details>
+  <details><summary><span class="zh">银行一般能贷多少？</span><span class="en">How much can I borrow?</span></summary><div><p><span class="zh">工业产业贷款成数通常比住宅低，常见在七成到八成左右，视银行、买家背景和房产而定，以银行批准为准。</span><span class="en">Industrial loans usually have lower margins than homes, often around 70–80%, depending on the bank, buyer and property. The bank's approval decides.</span></p></div></details>
+  <details><summary><span class="zh">卖出时要付产业盈利税（RPGT）吗？</span><span class="en">Do I pay RPGT when I sell?</span></summary><div>
+   <p><span class="zh">大马公民个人：</span><span class="en">Malaysian individuals:</span></p>
+   <div class="scroll"><table><thead><tr><th><span class="zh">持有年数</span><span class="en">Years held</span></th><th><span class="zh">税率</span><span class="en">Rate</span></th></tr></thead><tbody>
+    <tr><td><span class="zh">3 年内</span><span class="en">Up to 3</span></td><td>30%</td></tr>
+    <tr><td><span class="zh">第 4 年</span><span class="en">Year 4</span></td><td>20%</td></tr>
+    <tr><td><span class="zh">第 5 年</span><span class="en">Year 5</span></td><td>15%</td></tr>
+    <tr><td><span class="zh">第 6 年起</span><span class="en">Year 6 onwards</span></td><td>0%</td></tr>
+   </tbody></table></div>
+   <p><span class="zh">公司和外国人适用不同税率，请向会计师确认。</span><span class="en">Companies and foreigners pay different rates; check with your accountant.</span></p></div></details>
+  <details><summary><span class="zh">租厂房要付多少押金？</span><span class="en">What deposit does a factory lease need?</span></summary><div><p><span class="zh">常见为 2 个月租金作保证金，加 1 个月水电押金，大型厂房可能要求更多，以租约为准。</span><span class="en">Commonly 2 months' rent as security plus 1 month for utilities. Large factories may ask for more; the tenancy agreement decides.</span></p></div></details>
+  <details><summary><span class="zh">外国人或外国公司可以买工业产业吗？</span><span class="en">Can foreigners buy industrial property?</span></summary><div><p><span class="zh">可以，但需要州政府批准，并有最低价格门槛和相关费用，各类产业要求不同。购买前请先查询柔佛州最新规定。</span><span class="en">Yes, with state approval, a minimum price and related fees that vary by property type. Check Johor's current rules before buying.</span></p></div></details>
+ </div>
+</section>
+
+<section class="band lst" id="contact">
+ <div class="in ct">
+  <div>
+   <h2><span class="zh">在找工厂或土地？</span><span class="en">Looking for a factory or land?</span></h2>
+   <p class="sub"><span class="zh">告诉我你的需求，我会用 WhatsApp 回复你合适的选择。</span><span class="en">Tell me what you need and I'll reply on WhatsApp with suitable options.</span></p>
+   <p style="margin-top:20px">WhatsApp</p>
+   <a class="big wa" href="https://wa.me/60182829499">018-282 9499</a>
+   <p class="sub">Derrick Chai · REN 13155 · The Roof</p>
+  </div>
+  <form id="enq">
+   <label for="e-name"><span class="zh">你的名字</span><span class="en">Your name</span><input id="e-name" autocomplete="name"></label>
+   <label for="e-need"><span class="zh">需求</span><span class="en">Looking to</span>
+    <select id="e-need"><option>买工厂 Buy a factory</option><option>租工厂 Rent a factory</option><option>买土地 Buy land</option><option>租土地 Rent land</option><option>买/租商业产业 Buy or rent commercial</option><option>委托出售/出租 List my property</option></select></label>
+   <label for="e-zone"><span class="zh">区域</span><span class="en">Zone</span><select id="e-zone"><option>不限 Any</option></select></label>
+   <label for="e-more"><span class="zh">面积、预算或其他要求</span><span class="en">Size, budget or other needs</span><textarea id="e-more" rows="3"></textarea></label>
+   <a class="btn r" id="e-send" href="https://wa.me/60182829499"><span class="zh">用 WhatsApp 发送</span><span class="en">Send on WhatsApp</span></a>
+  </form>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+ <div class="in"><span>© JohorFactoryLand.my · Derrick Chai · REN 13155 · The Roof</span><span>WhatsApp 018-282 9499</span></div>
+</footer>
+
+<a class="fab wa" href="https://wa.me/60182829499" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.9-.9-3.2-2-4.2-3.7-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const WA='60182829499';
+const zones=[
+ {id:'iskandar',zh:'依斯干达公主城 / SiLC',en:'Iskandar Puteri / SiLC',dz:'工业园、新式厂房',de:'Planned parks, modern factories'},
+ {id:'ptp',zh:'丹绒柏勒巴斯 / 振林山',en:'Tanjung Pelepas / Gelang Patah',dz:'港口、物流、自由区',de:'Port, logistics, free zone'},
+ {id:'senai',zh:'士乃 / 古来',en:'Senai / Kulai',dz:'机场附近、仓储物流',de:'Near the airport, warehousing'},
+ {id:'jb',zh:'新山',en:'Johor Bahru',dz:'市区、商业店面与大厦',de:'City centre, shoplots and offices'},
+ {id:'tebrau',zh:'地不佬',en:'Tebrau',dz:'中小型工厂、工业园',de:'Small and mid factories, industrial parks'},
+ {id:'kempas',zh:'甘巴士',en:'Kempas',dz:'店面、商业区、中小型工厂',de:'Shoplots, commercial areas, small factories'},
+ {id:'pg',zh:'巴西古当',en:'Pasir Gudang',dz:'重工业、港口、化工',de:'Heavy industry, port, chemicals'},
+ {id:'north',zh:'峇株巴辖 / 麻坡',en:'Batu Pahat / Muar',dz:'制造业、家具业',de:'Manufacturing, furniture'},
+ {id:'kluang',zh:'居銮',en:'Kluang',dz:'中部、土地较大',de:'Central Johor, larger plots'},
+ {id:'east',zh:'哥打丁宜 / 边佳兰',en:'Kota Tinggi / Pengerang',dz:'石化、大片工业地',de:'Petrochemicals, large land'}
+];
+const L=[
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'全新 1.5 层独立式工厂（角头）',en:'Brand-new 1.5-storey detached factory, corner',loc:'Taman Desa Cemerlang',bu:'55,342',ld:'86,288',price:'RM 166,000',per:true,ten:'—',pw:'1000A',ch:'9 m',fl:'20 kN/m²',dz:'全新中工业厂房，角头。卷闸门高 5.3m。',de:'Brand-new medium-industry factory, corner lot. Roller shutter 5.3 m high.',img:'img/tg/f-desacem-det.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'pg',zh:'1.5 层独立式工厂（近 Pasir Gudang 大道）',en:'1.5-storey detached factory near Pasir Gudang Highway',loc:'Bandar Seri Alam',bu:'41,182',ld:'46,987',price:'RM 82,000',per:true,ten:'—',pw:'200A（线路可到 400A）',ch:'4.5–10 m',fl:'5 kN/m²',dz:'轻工业。仓库约 34,576 sqft，办公室约 6,605 sqft。靠近 Kota Puteri、Plentong、Permas Jaya，几分钟上 Pasir Gudang 大道。',de:'Light industry. About 34,576 sqft warehouse and 6,605 sqft office. Near Kota Puteri, Plentong and Permas Jaya, minutes to the Pasir Gudang Highway.'},
+ {deal:'sale',type:'factory',sub:'light',zone:'pg',zh:'1.5 层排屋工厂（交屋即用）',en:'1.5-storey terrace factory, vacant',loc:'Jalan Permas 9, Permas Jaya',bu:'—',ld:'2,040',price:'RM 1.25M',ten:'Freehold',pw:'—',ch:'—',fl:'—',dz:'轻工业，土地 24 x 85，空屋交易。地点热闹，交通方便，对面是住宅区。',de:'Light industry, land 24 x 85, sold with vacant possession. Busy area with easy access, facing a housing estate.'},
+ {deal:'sale',type:'factory',sub:'',zone:'tebrau',zh:'1.5 层半独立式工厂（角头，有租客，回酬约 4.06%）',en:'1.5-storey semi-D factory, corner, tenanted (about 4.06% ROI)',loc:'Eco Business Park 1, Jalan Ekoperniagaan',bu:'8,237',ld:'21,822',price:'RM 6.5M',ten:'—',pw:'—',ch:'—',fl:'—',dz:'稀有角头大地皮。现有租客，月租 RM22,000，租约到 2028 年 11 月 30 日，年租 RM264,000。价钱可议。',de:'Rare corner lot with large land. Tenanted at RM22,000/month until 30 Nov 2028, RM264,000 a year. Price negotiable.',img:'img/tg/f-ebp1-corner.jpg'},
+ {deal:'rent',type:'factory',sub:'',zone:'jb',zh:'2.5 层工厂（角头，已翻新）',en:'2.5-storey factory, corner, refurbished',loc:'Taman Perindustrian Tampoi',bu:'8,225',ld:'4,000',price:'RM 10,800',per:true,ten:'—',pw:'—',ch:'—',fl:'—',dz:'角头单位，土地 50 x 90。地面 3,150 sqft，1 楼 3,150 sqft，2 楼 1,925 sqft。新屋顶、新油漆。',de:'Corner unit, land 50 x 90. Ground 3,150 sqft, first floor 3,150 sqft, second floor 1,925 sqft. New roof and fresh paint.',img:'img/tg/f-tampoi.jpg'},
+ {deal:'sale',type:'factory',sub:'',zone:'jb',zh:'2 间相连单层半独立式工厂',en:'2 adjoining single-storey semi-D factories',loc:'Jalan Banang, Taman Johor',bu:'7,200',ld:'16,000',price:'RM 4.1M',ten:'—',pw:'200A',ch:'6 m',fl:'—',dz:'每间土地 8,000 sqft、建筑 3,600 sqft，每间 RM2.08M，2 间一起 RM4.1M，可议。靠近 Kempas、Bukit Mewah。买后要租回给原屋主约 6–9 个月。',de:'Each unit has 8,000 sqft land and 3,600 sqft built-up, RM2.08M each or RM4.1M for both, negotiable. Near Kempas and Bukit Mewah. Must be leased back to the owner for about 6–9 months.',img:'img/tg/f-banang.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'2 间相连排屋工厂（角头，全新翻新）',en:'2 adjoining terrace factories, corner, newly refurbished',loc:'Mount Austin',bu:'14,379',ld:'14,379',price:'RM 29,000',per:true,ten:'—',pw:'—',ch:'—',fl:'—',dz:'轻工业，角头 + 中间单位相连，约 110 x 130，全覆盖，两面临路，大门方便上下货。',de:'Light industry, corner plus intermediate units joined, about 110 x 130, fully covered, two road frontages, wide loading entrance.',img:'img/tg/f-austin-corner.jpg'},
+ {deal:'sale',type:'land',sub:'residential',zone:'iskandar',zh:'独立洋房地',en:'Bungalow land',loc:'Ledang Heights, Iskandar Puteri',bu:'—',ld:'20,280',price:'RM 140 psf',ten:'Freehold',pw:'—',ch:'—',fl:'—',dz:'Jalan Tanjung。靠近 East Ledang、Leisure Farm、Horizon Hills、Eco Botanic。价钱可议，有空拍视频。',de:'Jalan Tanjung. Near East Ledang, Leisure Farm, Horizon Hills and Eco Botanic. Price negotiable, drone video available.',img:'img/tg/f-ledang.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层半独立式工厂（降价）',en:'1.5-storey semi-D factory, price reduced',loc:'Kawasan Perindustrian Pandan, Jalan Waja',bu:'11,550',ld:'15,513',price:'RM 4.32M',ten:'Freehold',pw:'—',ch:'—',fl:'—',dz:'轻工业，非土著地。从 RM4.68M 降到 RM4.32M 净价，银行估价 RM4.38M。路宽，大罗里方便进出。靠近 Mount Austin、Johor Jaya、Dato Onn。',de:'Light industry, non-Bumi. Reduced from RM4.68M to RM4.32M net, bank valuation RM4.38M. Wide road for big lorries. Near Mount Austin, Johor Jaya and Dato Onn.',img:'img/tg/f-pandan.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'ptp',zh:'三层半独立式工厂（有租客）',en:'3-storey semi-D factory, tenanted',loc:'I-Parc, Jalan Pelepas, Gelang Patah',bu:'6,475',ld:'7,920',price:'RM 2M',ten:'—',pw:'150A',ch:'12 m',fl:'5 kN/m²',dz:'轻工业，土地 60 x 132。有租客，月租 RM5,300，到 2027 年 4 月。靠近 SiLC、第二通道。',de:'Light industry, land 60 x 132. Tenanted at RM5,300/month until Apr 2027. Near SiLC and the Second Link.',img:'img/tg/f-iparc.jpg'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'senai',zh:'面大路商业地（可建油站，也可租）',en:'Main-road commercial land, petrol station use (also for rent)',loc:'Jalan Senai Utama 5, Senai',bu:'—',ld:'23,522',price:'RM 280 psf',ten:'Freehold',pw:'—',ch:'—',fl:'—',dz:'约 0.54 英亩，面大路，从士乃大道看得到。基础设施已好，适合油站或任何商业用途。出租 RM1 psf。',de:'About 0.54 acre facing the main road, visible from the Senai Highway. Infrastructure ready, suits a petrol station or any commercial use. Rent at RM1 psf.',img:'img/tg/f-senai-utama.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'三层半独立式工厂（全覆盖）',en:'3-storey semi-D factory, fully covered',loc:'Tiong Nam Industrial Park, Mount Austin',bu:'3,600（地面）',ld:'8,712',price:'RM 25,000',per:true,ten:'—',pw:'100A（三相）',ch:'9 m（地面）',fl:'2 吨/m²',dz:'轻工业，土地 66 x 132，朝东南。整栋全覆盖遮棚，有 CCTV、自动门、电动卷闸。适合高级车行、汽车展厅等。也可出售。',de:'Light industry, land 66 x 132, facing southeast. Fully covered awning, CCTV, auto gate and motorised shutter. Suits a premium garage or car showroom. Also for sale.',img:'img/tg/f-tiongnam.jpg'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层半独立式工厂（有门卫）',en:'1.5-storey semi-D factory, gated & guarded',loc:'Frontier Industrial Park, Desa Cemerlang',bu:'6,349',ld:'10,430',price:'RM 4.05M',ten:'—',pw:'200A',ch:'9 m',fl:'15 kN/m²',dz:'中工业，土地 63.6 x 164，空屋可马上自用。有门卫，管理费 RM563。',de:'Medium industry, land 63.6 x 164, vacant and ready to use. Gated and guarded, maintenance fee RM563.'},
+ {deal:'sale',type:'factory',sub:'',zone:'tebrau',zh:'全新双层独立式工厂（有员工宿舍）',en:'Brand-new 2-storey detached factory with dormitory',loc:'Taman Desa Cemerlang',bu:'98,000',ld:'3.5ac',price:'RM 46M',ten:'Freehold',pw:'1000A',ch:'12 m',fl:'25 kN/m²',dz:'全新厂房连员工宿舍，有卸货台和升降平台，独立地契。CCC 预计 2027 年第一季。',de:'Brand-new factory with workers dormitory, loading bays with dock levellers, individual title. CCC expected Q1 2027.'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层工厂（3 间相连）',en:'1.5-storey factories, 3 adjoining units',loc:'Jalan Mutiara Emas 5, Mount Austin',bu:'10,800',ld:'9,360',price:'RM 18,000',per:true,ten:'—',pw:'—',ch:'—',fl:'—',dz:'轻工业，每间 24 x 130，约 3,600 sqft。前后全覆盖，旺区，停车位多，现在可入住。',de:'Light industry, each 24 x 130 with about 3,600 sqft. Fully covered front and back, busy area with plenty of parking, available now.'},
+ {deal:'rent',type:'factory',sub:'light',zone:'senai',zh:'1.5 层排列式工厂（全新，有门卫）',en:'Brand-new 1.5-storey cluster factory, gated & guarded',loc:'Scientex Innopac',bu:'3,600',ld:'7,200',price:'RM 8,000',per:true,ten:'Freehold',pw:'150A',ch:'8 m',fl:'10 kN/m²',dz:'全新单位，快拿 CCC。轻工业，土地 60 x 120，有门卫。',de:'Brand-new unit, CCC coming soon. Light industry, land 60 x 120, gated and guarded.'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'单层排列式工厂（有租客）',en:'Single-storey cluster factory, tenanted',loc:'Eco Business Park 1 Phase 3',bu:'3,160',ld:'7,200',price:'RM 2.65M',ten:'—',pw:'150A',ch:'—',fl:'10 kN/m²',dz:'中工业，土地 60 x 120。有租客，月租 RM7,500，到 2027 年 1 月 31 日。',de:'Medium industry, land 60 x 120. Tenanted at RM7,500/month until 31 Jan 2027.',img:'img/tg/f-ebp1p3-cl.jpg'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'全新单层半独立式工厂',en:'Brand-new single-storey semi-D factory',loc:'Eco Business Park 1 Phase 3, Dato Onn',bu:'8,237',ld:'18,000',price:'RM 4.6M',ten:'—',pw:'200A（三相）',ch:'—',fl:'10 kN/m²',dz:'中工业，中间单位，100 x 180。价钱可议。',de:'Medium industry, intermediate lot, 100 x 180. Price negotiable.'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'全新单层排列式工厂',en:'Brand-new single-storey cluster factory',loc:'Eco Business Park 1 Phase 3, Dato Onn',bu:'4,172',ld:'9,000',price:'RM 2.9M',ten:'—',pw:'150A（三相）',ch:'—',fl:'10 kN/m²',dz:'中工业，中间单位，60 x 150。价钱可议。',de:'Medium industry, intermediate lot, 60 x 150. Price negotiable.',img:'img/tg/f-ebp1p3-cl2.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'senai',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Eco Business Park 2 Phase 3, Senai',bu:'7,982',ld:'14,400',price:'RM 19,000',per:true,ten:'—',pw:'200A（三相）',ch:'8 m',fl:'10 kN/m²',dz:'中工业，土地 80 x 180。',de:'Medium industry, land 80 x 180.'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层半独立式工厂（全加建）',en:'1.5-storey semi-D factory, fully extended',loc:'Jalan Gemilang, Desa Cemerlang, Ulu Tiram',bu:'13,000',ld:'13,770',price:'RM 4.8M',ten:'Freehold',pw:'200A',ch:'8–9 m',fl:'10 kN/m²',dz:'中工业，全加建，中间单位，独立地契，非土著地。价钱可议。',de:'Medium industry, fully extended, intermediate lot, individual title, non-Bumi. Price negotiable.',img:'img/tg/f-ulutiram.jpg'},
+ {deal:'rent',type:'factory',sub:'',zone:'kempas',zh:'独立式工厂 + 三层办公楼（也可买 RM15.5M）',en:'Detached factory + 3-storey office (also for sale RM15.5M)',loc:'Jalan Selatan 11, Kempas（近 Kempas 收费站）',bu:'29,508',ld:'—',price:'RM 2.50 psf',per:true,ten:'—',pw:'—',ch:'—',fl:'—',dz:'月租约 RM73,770。地面 20,136 sqft（仓库 17,652 + 办公室 2,484），1 楼 4,665 sqft，2 楼 4,706 sqft。4 个罗里位，四周 6.5m 宽水泥车道，14 个车位。',de:'About RM73,770/month. Ground 20,136 sqft (17,652 warehouse + 2,484 office), first floor 4,665 sqft, second floor 4,706 sqft. 4 lorry bays, 6.5 m concrete driveway around the building, 14 car bays.'},
+ {deal:'rent',type:'factory',sub:'',zone:'senai',zh:'1.5 层排屋工厂（降价）',en:'1.5-storey terrace factory, price reduced',loc:'Jalan Cermai, Saleng, Kulai',bu:'—',ld:'1,650',price:'RM 2,000',per:true,ten:'—',pw:'—',ch:'—',fl:'—',dz:'中间单位，22 x 75，租金降到 RM2,000。',de:'Intermediate unit, 22 x 75, rent reduced to RM2,000.',img:'img/tg/f-saleng.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层半独立式工厂（角头）',en:'1.5-storey semi-D factory, corner lot',loc:'Eco Business Park 1, Phase 1',bu:'8,800',ld:'20,890',price:'RM 24,000',per:true,ten:'—',pw:'200A',ch:'9 m',dz:'中工业，角头单位。',de:'Medium industry, corner unit.',img:'img/tg/m125.jpg'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层排列式工厂（有租客）',en:'1.5-storey cluster factory, tenanted',loc:'Eco Business Park 1, Phase 1',bu:'4,878',ld:'8,400',price:'RM 3.5M',ten:'—',pw:'150A',ch:'8 m',dz:'中工业。有租客，月租 RM10,000，租约到 2028 年 8 月。',de:'Medium industry. Tenanted at RM10,000/month until Aug 2028.',img:'img/tg/m131.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'jb',zh:'三层独立式工厂（加建遮棚）',en:'3-storey detached factory with extended awning',loc:'Taman Tan Sri Yaacob, Skudai',bu:'77,000',ld:'71,874',price:'RM 148,800',per:true,ten:'—',pw:'1000A',ch:'8 m',dz:'轻工业，土地 1.65 英亩，加建遮棚。',de:'Light industry on 1.65 acres, extended covered awning.',img:'img/tg/m139.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'kempas',zh:'1.5 层排列式工厂（有租客）',en:'1.5-storey cluster factory, tenanted',loc:'Kempas Utama',bu:'5,600',ld:'8,100',price:'RM 3M',ten:'Freehold',pw:'100A',ch:'8 m',dz:'轻工业，国际地契。地面层 4,400 sqft，1 楼 1,200 sqft。有租客（仓库），月租 RM8,000，租约到 2026 年 12 月。',de:'Light industry, international lot. Ground floor 4,400 sqft, first floor 1,200 sqft. Tenanted as a warehouse at RM8,000/month until Dec 2026.',img:'img/tg/m149.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'senai',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Eco Business Park 2, Senai Airport City',bu:'6,298',ld:'12,000',price:'RM 13,000',per:true,ten:'—',pw:'200A',ch:'8 m',dz:'中工业，土地 80 x 150。',de:'Medium industry, land 80 x 150.',img:'img/tg/m155.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层排列式工厂（已装修）',en:'1.5-storey cluster factory, renovated',loc:'Eco Business Park 1, Phase 2',bu:'5,295',ld:'9,000',price:'RM 9,800',per:true,ten:'Freehold',pw:'150A',ch:'8 m',dz:'轻工业，国际地契，已装修。也可买 RM3.3M（有租约到 2028 年 2 月）。',de:'Light industry, international lot, renovated. Also for sale at RM3.3M (with tenancy to Feb 2028).',img:'img/tg/m162.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'senai',zh:'1.5 层排屋工厂',en:'1.5-storey terrace factory',loc:'Perindustrian Murni, Senai',bu:'5,000',ld:'4,920',price:'RM 7,500',per:true,ten:'—',pw:'100A',ch:'10 m',dz:'土地 30 x 164。',de:'Land 30 x 164.',img:'img/tg/m170.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'senai',zh:'1.5 层半独立式工厂（4 间角头可选）',en:'1.5-storey semi-D factories, 4 corner units',loc:'Eco Business Park 2 Phase 3, Senai Airport City',bu:'7,982–20,000',ld:'32,000–37,000',price:'RM 35,000 起 from',per:true,ten:'—',pw:'—',ch:'9 m',dz:'轻工业，4 间角头单位：RM35k、RM39k、RM40k、RM43k。',de:'Light industry, four corner units at RM35k, RM39k, RM40k and RM43k.',img:'img/tg/m176.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'pg',zh:'大型厂房（近巴西古当港口）',en:'Large factory near Pasir Gudang Port',loc:'Kawasan Perindustrian Pasir Gudang',bu:'140,000',ld:'5ac',price:'RM 2 psf',per:true,ten:'—',pw:'3000A',ch:'9 m',dz:'中工业，有 CFO。地板承重 30kN/m²。租金可议。',de:'Medium industry, CFO approved. Floor loading 30kN/m². Rent negotiable.',fl:'30 kN/m²',img:'img/tg/m202.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'senai',zh:'古来独立式工厂（可分租）',en:'Detached factory, can be split',loc:'Bandar Tenggara (Kulai / Kota Tinggi)',bu:'99,960',ld:'3.8ac',price:'RM 120,000',per:true,ten:'—',pw:'600A（变电站 1500A）',ch:'9 m',dz:'办公室 3,000 sqft，多间储藏室，自动喷水和消防泵房，CCC 齐全，水电已接，可立即入住。在 Kluang–Kota Tinggi 大路边，离古来 15 公里。可分开出租。',de:'3,000 sqft office, storerooms, sprinklers and fire pump house, full CCC, utilities connected, move in now. On the Kluang–Kota Tinggi main road, 15 km from Kulai. Can be rented in portions.',img:'img/tg/m210.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层排列式工厂（有租客）',en:'1.5-storey cluster factory, tenanted',loc:'Eco Business Park 1, Phase 2',bu:'5,295',ld:'9,000',price:'RM 3.3M',ten:'Freehold',pw:'150A',ch:'8 m',dz:'国际地契，已装修。连租约出售，月租 RM11,000，租约到 2028 年 2 月。',de:'International lot, renovated. Sold with tenancy at RM11,000/month until Feb 2028.',img:'img/tg/m218.jpg'},
+ {deal:'rent',type:'factory',sub:'',zone:'tebrau',zh:'半独立式工厂（只租地面层）',en:'Semi-D factory, ground floor only',loc:'Taman Desa Jaya',bu:'—',ld:'6,900',price:'RM 6,000',per:true,ten:'—',pw:'60–100A',ch:'—',dz:'只租地面层，租金可议。押金 2 个月，TNB 和 SAJ 由租客申请。',de:'Ground floor only, rent negotiable. Two months deposit; tenant applies for TNB and SAJ.',img:'img/tg/m231.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层排列式工厂（角头）',en:'1.5-storey cluster factory, corner unit',loc:'Eco Business Park 1, Phase 1',bu:'5,989',ld:'13,500',price:'RM 4.2M',ten:'—',pw:'200A',ch:'9 m',dz:'轻工业，角头单位。',de:'Light industry, corner unit.',img:'img/tg/m238.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'kempas',zh:'单层独立式工厂（有夹层办公室）',en:'Single-storey detached factory with mezzanine office',loc:'Kempas（5 分钟到 EDL 大道）',bu:'86,000',ld:'—',price:'RM 2.50 psf',per:true,ten:'—',pw:'500A',ch:'12 m',dz:'轻工业。地板承重 2 吨/m²。厂房层高 12m，地面办公室 4.5m，夹层办公室 3.5m。',de:'Light industry. Floor loading 2 t/m². 12 m in production, 4.5 m ground-floor office, 3.5 m mezzanine office.',fl:'2 吨/m² (2 t/m²)',img:'img/tg/m244.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'单层半独立式工厂',en:'Single-storey semi-D factory',loc:'Eco Business Park 1 Phase 3, Dato Onn',bu:'8,237',ld:'18,000',price:'RM 16,000',per:true,ten:'—',pw:'200A',ch:'7.5 m',dz:'中工业，土地 100 x 180。',de:'Medium industry, land 100 x 180.',img:'img/tg/m250.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层半独立式工厂（有门卫）',en:'1.5-storey semi-D factory, gated & guarded',loc:'Desa Cemerlang',bu:'13,395',ld:'19,043',price:'RM 32,000',per:true,ten:'—',pw:'200A',ch:'9 m',dz:'中工业，地板承重 15kN/m²，有门卫，租金已含管理费。',de:'Medium industry, floor loading 15kN/m², gated and guarded, maintenance fee included.',fl:'15 kN/m²',img:'img/tg/m257.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'kempas',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Kempas Utama',bu:'—',ld:'7,200',price:'RM 9,000',per:true,ten:'—',pw:'200A',ch:'—',dz:'轻工业，土地 60 x 120。',de:'Light industry, land 60 x 120.',img:'img/tg/m269.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'tebrau',zh:'单层排列式工厂（有门卫）',en:'Single-storey cluster factory, gated & guarded',loc:'Eco Business Park 1 Phase 3, Dato Onn',bu:'3,105',ld:'7,200',price:'RM 2.7M',ten:'—',pw:'150A',ch:'—',dz:'轻工业，土地 60 x 120，有门卫。',de:'Light industry, land 60 x 120, gated and guarded.',img:'img/tg/m275.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Eco Business Park 1, Phase 1',bu:'8,800',ld:'14,400',price:'RM 20,000',per:true,ten:'—',pw:'200A',ch:'9 m',dz:'中工业，土地 80 x 180。',de:'Medium industry, land 80 x 180.',img:'img/tg/m281.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层排列式工厂（角头）',en:'1.5-storey cluster factory, corner unit',loc:'Eco Business Park 1, Phase 2',bu:'4,245',ld:'17,500',price:'RM 16,000',per:true,ten:'—',pw:'—',ch:'—',dz:'轻工业，角头单位，侧地大。',de:'Light industry, corner unit with a large side yard.',img:'img/tg/m288.jpg'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'east',zh:'中工业独立式大厂（有租客，回酬约 4.3%）',en:'Medium-industry detached factory, tenanted (about 4.3% ROI)',loc:'Ulu Tiram, Kota Tinggi',bu:'172,000',ld:'5.798ac',price:'RM 55M',ten:'Freehold',pw:'2000A',ch:'9 m',dz:'国际地契，土地 252,560 sqft。有租客，租约到 2028 年 5 月，回酬约 4.3%。',de:'International lot, 252,560 sqft of land. Tenanted until May 2028, about 4.3% ROI.',img:'img/tg/m294.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'senai',zh:'独立式工厂（有污水处理厂）',en:'Detached factory with wastewater treatment plant',loc:'Bandar Tenggara (Kulai / Kota Tinggi)',bu:'54,000',ld:'100,000',price:'RM 65,000',per:true,ten:'—',pw:'400A（可升到 1900A）',ch:'9 m（30 尺）',dz:'中工业，有冷气办公室 4,360 sqft、储藏室、自动喷水和消防泵房。污水处理厂已备好，适合电子零件、金属表面处理、精密五金、纺织染色、印刷、化学调配等。CF/CCC 齐全，离古来 25 分钟。约 RM1.20 psf。',de:'Medium industry with 4,360 sqft air-conditioned office, storerooms, sprinklers and fire pump house. Wastewater treatment plant ready, suits electronics, metal finishing, precision metalwork, textile dyeing, printing or chemical blending. Full CF/CCC, 25 min from Kulai. About RM1.20 psf.',img:'img/tg/m300.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'kempas',zh:'1.5 层半独立式工厂（前后加建全覆盖）',en:'1.5-storey semi-D factory, fully covered front and side',loc:'Kempas Utama',bu:'—',ld:'8,160',price:'RM 12,500',per:true,ten:'—',pw:'200A',ch:'8 m',dz:'轻工业，土地 60 x 136，前面全覆盖、侧边全加建。',de:'Light industry, land 60 x 136, front fully covered and side fully extended.',img:'img/tg/m307.jpg'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'ptp',zh:'1.5 层半独立式工厂（有租客）',en:'1.5-storey semi-D factory, tenanted',loc:'Setia Business Park 1, Gelang Patah',bu:'7,750',ld:'12,800',price:'RM 3.3M',ten:'Freehold',pw:'150A',ch:'8 m',dz:'中工业，Jalan Laman Setia。有租客，月租 RM9,200，租约到 2028 年 10 月。',de:'Medium industry, Jalan Laman Setia. Tenanted at RM9,200/month until Oct 2028.',img:'img/tg/m315.jpg'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'jb',zh:'商业地（有租客）',en:'Commercial land, tenanted',loc:'Saujana',bu:'—',ld:'37,770',price:'RM 400 psf',ten:'—',pw:'—',ch:'—',dz:'现有租客，月租 RM35,000，租约到 2027 年 3 月，每年租金加 15%。',de:'Currently tenanted at RM35,000/month until Mar 2027, with a 15% yearly rent increase.'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'jb',zh:'大路旁商业地（已铺混凝土，也可租）',en:'Main-road commercial land, concreted (also for rent)',loc:'Mutiara Rini, Skudai',bu:'—',ld:'28,350',price:'RM 420 psf',ten:'—',pw:'—',ch:'—',dz:'地面已铺 100mm 厚混凝土，耐重压。出售 RM420 psf 可议，出租 RM1.50 psf。',de:'Ground already laid with 100 mm concrete for heavy loads. Sale at RM420 psf negotiable, or rent at RM1.50 psf.',img:'img/tg/w499.jpg'},
+ {deal:'sale',type:'land',sub:'agri',zone:'senai',zh:'17 英亩农业地（商业规划）',en:'17-acre agricultural land, commercial zoning',loc:'Kulai（Johor Premium Outlets 附近）',bu:'—',ld:'17ac',price:'RM 56 psf',ten:'Freehold',pw:'—',ch:'—',dz:'农业地，规划为商业。靠近 Johor Premium Outlets，旁边就是 Genting 商业地。价钱可议。',de:'Agricultural title with commercial zoning. Near Johor Premium Outlets, right next to Genting commercial land. Price negotiable.',img:'img/tg/w513.jpg'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'20 英亩中工业地（2 张地契相连）',en:'20-acre medium-industrial land, 2 adjoining titles',loc:'Kulai（离古来收费站约 10 分钟）',bu:'—',ld:'20ac',price:'RM 42 psf',ten:'—',pw:'—',ch:'—',dz:'已转中工业，2 张地契相连，约 20 英亩。后面是 YTL 沙厂，离大道 10 分钟，路宽两辆罗里可同时通过。',de:'Converted to medium industry, two adjoining titles of about 20 acres. Behind the YTL sand plant, 10 min from the highway, road wide enough for two lorries.',img:'img/tg/w531.jpg'},
+ {deal:'sale',type:'land',sub:'residential',zone:'senai',zh:'12 英亩住宅发展地（有发展图）',en:'12-acre residential development land with plan',loc:'Jalan Kulai – Kota Tinggi',bu:'—',ld:'12ac',price:'RM 22 psf',ten:'Freehold',pw:'—',ch:'—',dz:'四周都是住宅，附近有 Scientex、Lagenda、Prima 三个发展商，超过 1 万间房子。已有发展图（140 间店屋和住宅），可直接建。',de:'Surrounded by housing, near Scientex, Lagenda and Prima projects with over 10,000 homes. Has a development plan for 140 shop and house units, ready to build.',img:'img/tg/w537.jpg'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'6.9 英亩工业规划地',en:'6.9-acre land, industrial zoning',loc:'Jalan Kulai – Kota Tinggi',bu:'—',ld:'6.9ac',price:'RM 23 psf',ten:'Freehold',pw:'—',ch:'—',dz:'规划工业，买后可转换。在富贵山庄和万福山庄隔壁，离大路几分钟，大罗里可进。',de:'Industrial zoning, can convert after purchase. Next to Fu Gui and Wan Fu memorial parks, a few minutes from the main road, big lorry access.',img:'img/tg/w543.jpg'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'senai',zh:'大路边商业地 + 住宅地（4 张地契）',en:'Main-road commercial + residential land, 4 titles',loc:'Saleng, Kulai',bu:'—',ld:'17.8ac',price:'RM 65 psf',ten:'—',pw:'—',ch:'—',dz:'第 1 张约 4.8 英亩，面大路，商业规划可建店屋，单买 RM95 psf。第 2 到 4 张约 13 英亩住宅地相连。4 张一起买 RM65 psf，可议。',de:'Title 1 is about 4.8 acres facing the main road, commercial zoning for shoplots, RM95 psf on its own. Titles 2–4 are about 13 acres of adjoining residential land. All four together at RM65 psf, negotiable.',img:'img/tg/w556.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'ptp',zh:'双层排屋工厂',en:'2-storey terrace factory',loc:'Cube Industrial Park, Pontian',bu:'3,469',ld:'2,550',price:'RM 900K',ten:'Freehold',pw:'—',ch:'—',dz:'Taman Perindustrian Pontian Maju，国际地契，土地 30 x 85，价钱可议。',de:'Taman Perindustrian Pontian Maju, international lot, land 30 x 85, price negotiable.',img:'img/tg/w562.jpg'},
+ {deal:'sale',type:'land',sub:'agri',zone:'senai',zh:'9.5 英亩农业地（工业规划）',en:'9.5-acre agricultural land, industrial zoning',loc:'Senai Idaman, Seelong',bu:'—',ld:'9.5ac',price:'RM 45 psf',ten:'—',pw:'—',ch:'—',dz:'农业地，规划工业，四周都是已建好的工厂。价钱可议。',de:'Agricultural title with industrial zoning, surrounded by built factories. Price negotiable.',img:'img/tg/w569.jpg'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'senai',zh:'油站商业地 1.4 英亩 + 商业地 6.3 英亩',en:'1.4-acre petrol station land + 6.3-acre commercial land',loc:'Jalan Kulai – Kota Tinggi',bu:'—',ld:'1.4ac',price:'RM 98 psf',ten:'Freehold',pw:'—',ch:'—',dz:'(A) 油站地约 1.4 英亩，已批准可直接建油站（须为 Shell），RM98 psf。(B) 商业地约 6.3 英亩，RM19.50 psf。',de:'(A) About 1.4 acres approved for a petrol station (must be Shell), RM98 psf. (B) About 6.3 acres of commercial land, RM19.50 psf.',img:'img/tg/w583.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'kempas',zh:'1.5 层半独立式工厂（尾间）',en:'1.5-storey semi-D factory, end lot',loc:'Kempas Utama',bu:'5,461',ld:'14,950',price:'RM 5.5M',pw:'200A',ch:'8 m',ten:'Freehold',img:'img/l2/kempas-utama.jpg'},
+ {deal:'sale',type:'factory',sub:'heavy',zone:'senai',zh:'3 英亩工业地连开放式厂房（10 吨天车 ×3）',en:'3-acre industrial land with open-shed factory, 3 × 10-ton cranes',loc:'Seelong Jaya, Senai',bu:'15,600',ld:'3ac',price:'RM 23M',ten:'Freehold',img:'img/l/seelong.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'kempas',zh:'全新三层店面（多间可选，整栋 RM12k–35k）',en:'Brand-new 3-storey shoplots, several units (whole block RM12k–35k)',loc:'Setia Tropika',bu:'—',ld:'—',price:'RM 6,000 起 from',per:true,ten:'—',img:'img/l/setia-tropika.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'iskandar',zh:'双层半独立式工厂（有租客）',en:'2-storey semi-D factory, tenanted',loc:'SiLC, Nusajaya',bu:'5,225',ld:'7,656',price:'RM 2.8M',ten:'Freehold',img:'img/l2/silc-semid.jpg'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层排列式工厂（也可租 RM10,000）',en:'1.5-storey cluster factory (also for rent RM10,000)',loc:'Eco Business Park 1',bu:'4,800',ld:'8,400',price:'RM 3.05M',ten:'Freehold',img:'img/l2/ebp1-cluster.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'jb',zh:'1.5 层排屋工厂（有夹层办公室）',en:'1.5-storey link factory with mezzanine office',loc:'Taman Perusahaan Ringan Pulai',bu:'3,290',ld:'2,634',price:'RM 1.6M',ten:'Freehold',img:'img/l2/pulai-link.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'pg',zh:'独立式工厂（也可租 RM90,000）',en:'Detached factory (also for rent RM90,000)',loc:'Permas Jaya',bu:'51,110',ld:'1.41ac',price:'RM 19.5M',ten:'Freehold',pw:'200A',ch:'11.5 m',img:'img/l2/permas-factory.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'senai',zh:'全新 1.5 层排屋工厂（也可租 RM5,500）',en:'Brand-new 1.5-storey terrace factory (also for rent RM5,500)',loc:'K-City Indahpura, Saleng',bu:'3,558',ld:'2,400',price:'RM 1.75M',ten:'—',img:'img/l2/k-city.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'iskandar',zh:'1.5 层独立式大厂（4 个卸货台）',en:'1.5-storey detached factory, 4 dock levellers',loc:'i-Tech Valley, SiLC',bu:'96,382',ld:'2.98ac',price:'RM 269,000',per:true,ten:'—',img:'img/l2/itech-valley.jpg'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'east',zh:'16 英亩大路边地（准工业，可转工业地契）',en:'16-acre roadside land zoned industrial',loc:'Felda Aping Timur, Kota Tinggi',bu:'—',ld:'16ac',price:'RM 9.5M',ten:'Freehold',img:'img/l2/kota-tinggi.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'senai',zh:'单层仓库厂房（多间可选）',en:'Single-storey warehouse factory, several units',loc:'Saleng, Senai',bu:'12,272–16,114',ld:'—',price:'RM 2.50 psf',per:true,ten:'—',img:'img/l2/saleng.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'jb',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Taman Industri Jaya, Skudai',bu:'13,000',ld:'22,000',price:'RM 26,000',per:true,pw:'200A',ch:'8 m',ten:'—',img:'img/l2/industri-jaya.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Desa Cemerlang',bu:'4,800',ld:'9,000',price:'RM 3.05M',ten:'Freehold',img:'img/l2/desa-cemerlang-sale.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层排列式工厂（角头）',en:'1.5-storey cluster factory, corner lot',loc:'Eco Business Park 1',bu:'6,800',ld:'12,460',price:'RM 18,000',per:true,ten:'Freehold',img:'img/l2/ebp1-corner.jpg'},
+ {deal:'rent',type:'factory',zone:'senai',zh:'全新单层排屋工厂',en:'Brand-new single-storey terrace factory',loc:'Kulai Empire Park',bu:'1,920',ld:'1,920',price:'RM 4,000',per:true,ten:'—',img:'img/l2/kulai-empire.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'1.5 层半独立式工厂（有污水处理系统）',en:'1.5-storey semi-D factory with water treatment system',loc:'Desa Cemerlang',bu:'8,709',ld:'12,604',price:'RM 14,500',per:true,ten:'—',img:'img/l2/desa-cemerlang-rent.jpg'},
+ {deal:'rent',type:'factory',zone:'jb',zh:'工厂（全覆盖，350A）',en:'Factory, fully covered, 350A',loc:'Jalan Banang, Taman Johor',bu:'8,000',ld:'—',price:'RM 9,500',per:true,ten:'—',img:'img/l2/taman-johor.jpg'},
+ {deal:'rent',type:'factory',zone:'iskandar',zh:'大型单层独立式工厂',en:'Large single-storey detached factory',loc:'SiLC, Gelang Patah',bu:'149,686',ld:'6.29ac',price:'RM 3 psf',per:true,ten:'—',img:'img/l2/silc-detached.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'tebrau',zh:'单层排屋工厂（有租客至 2028）',en:'Single-storey terrace factory, tenanted to 2028',loc:'Jalan Mutiara Emas, Mount Austin',bu:'3,121',ld:'3,120',price:'RM 1.7M',ten:'Freehold',img:'img/l2/mutiara-emas.jpg'},
+ {deal:'sale',type:'factory',sub:'light',zone:'pg',zh:'1.5 层排列式工厂（也可租 RM5,500）',en:'1.5-storey cluster factory (also for rent RM5,500)',loc:'Eco Business Park, Kota Masai',bu:'2,600',ld:'7,200',price:'RM 1.9M',ten:'—',img:'img/l2/ebp-kota-masai.jpg'},
+ {deal:'rent',type:'factory',zone:'jb',zh:'大型厂房（1000A，6 个卸货台，也可买 RM31.5M）',en:'Large factory, 1000A, 6 loading bays (also for sale RM31.5M)',loc:'Taman Gembira',bu:'92,000',ld:'1.5ac',price:'RM 1.80 psf',per:true,pw:'1000A',ch:'7.8 m',fl:'地面 20 kN/m²，1 楼 6 kN/m²',ten:'—',img:'img/l2/gembira.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'iskandar',zh:'双层店面底楼',en:'2-storey shoplot, ground floor',loc:'Indah Prime 2, Bukit Indah',bu:'1,540',ld:'—',price:'RM 9,500',per:true,ten:'—',img:'img/l2/indah-prime-yumi.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'iskandar',zh:'全新双层店面整栋（面大路）',en:'Brand-new 2-storey shoplot, whole block, main road',loc:'Bukit Indah Prime 2',bu:'—',ld:'1,680',price:'RM 18,000',per:true,ten:'—',img:'img/l2/indah-prime-caryn.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'tebrau',zh:'全新三层店面底楼（2 间相连）',en:'Brand-new 3-storey shoplot, ground floor, 2 adjoining units',loc:'Crest Austin Emerald',bu:'—',ld:'1,650',price:'RM 7,500',per:true,ten:'—',img:'img/l2/crest-austin.jpg'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'tebrau',zh:'三层店面（尾间，面大路）',en:'3-storey shoplot, end lot, main road',loc:'Austin Heights',bu:'—',ld:'1,400',price:'RM 4.5M',ten:'—',img:'img/l2/austin-heights-sale.jpg'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'tebrau',zh:'三层店面（整栋有租客）',en:'3-storey shoplot, whole block tenanted',loc:'Taman Desa Cemerlang',bu:'—',ld:'1,650',price:'RM 2.65M',ten:'Freehold',img:'img/l2/desa-cemerlang-shop.jpg'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'jb',zh:'双层店面（有租客，面大路）',en:'2-storey shoplot, tenanted, main road',loc:'Jalan Layang, Taman Perling',bu:'—',ld:'1,680',price:'RM 2M',ten:'—',img:'img/l2/perling-shop.jpg'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'jb',zh:'双层店面（面大路）',en:'2-storey shoplot, main road',loc:'Taman Timor, Skudai',bu:'—',ld:'1,540',price:'RM 800K',ten:'Freehold',img:'img/l2/taman-timor.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'senai',zh:'三层店面底楼（IOI Mall 旁）',en:'3-storey shoplot, ground floor, next to IOI Mall',loc:'Bandar Putra, Kulai',bu:'—',ld:'1,920',price:'RM 2,650',per:true,ten:'—',img:'img/l2/bandar-putra.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'senai',zh:'双层店面底楼',en:'2-storey shoplot, ground floor',loc:'Jalan Sinergi 1, Kulai',bu:'—',ld:'1,540',price:'RM 3,000',per:true,ten:'—',img:'img/l2/sinergi.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'双层店面底楼（与 CIMB 同排）',en:'2-storey shoplot, ground floor, same row as CIMB',loc:'Jalan Pahlawan 1, Taman Ungku Tun Aminah',bu:'—',ld:'1,540',price:'RM 5,500',per:true,ten:'—',img:'img/l2/tua-pahlawan.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'三层店面 1 楼（面大路）',en:'3-storey shoplot, 1st floor, main road',loc:'Jalan Pendekar 9, Taman Ungku Tun Aminah',bu:'—',ld:'1,540',price:'RM 2,500',per:true,ten:'—',img:'img/l2/tua-pendekar.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'店面底楼（面大路）',en:'Shoplot, ground floor, main road',loc:'Taman Ungku Tun Aminah',bu:'—',ld:'1,400',price:'RM 2,000',per:true,ten:'—',img:'img/l2/tua-shop-2000.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'双层店面底楼（与 Eco-Shop、99 Speedmart 同排）',en:'2-storey shoplot, ground floor, same row as Eco-Shop',loc:'Taman Impian Emas, Skudai',bu:'2,250',ld:'—',price:'RM 3,800',per:true,ten:'—',img:'img/l2/impian-emas-shop.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'全新双层店面（Econsave 旁）',en:'Brand-new 2-storey shoplot beside Econsave',loc:'Bandar Baru Kangkar Pulai',bu:'3,080',ld:'—',price:'RM 4,800',per:true,ten:'—',img:'img/l2/kangkar-pulai.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'tebrau',zh:'店面底楼',en:'Shoplot, ground floor',loc:'Taman Setia Indah',bu:'—',ld:'1,540',price:'RM 4,200',per:true,ten:'—',img:'img/l2/setia-indah.jpg'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'pg',zh:'店面（面大路）',en:'Shoplot, main road',loc:'Taman Cahaya Masai',bu:'—',ld:'1,400',price:'RM 2,800',per:true,ten:'—',img:'img/l2/cahaya-masai.jpg'},
+ {deal:'rent',type:'factory',sub:'light',zone:'jb',zh:'1.5 层半独立式工厂',en:'1.5-storey semi-D factory',loc:'Impian Emas',bu:'6,916',ld:'12,800',price:'RM 17,000',per:true,pw:'200A',ch:'9 m',fl:'20 kN/m²',ten:'—',img:'img/tg/f-impian-17k.jpg'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'jb',zh:'半独立式工厂（中工业）',en:'Semi-D factory, medium industry',loc:'Impian Emas, Skudai',bu:'9,500',ld:'16,500',price:'RM 24,000',per:true,pw:'200A',ch:'9 m',ten:'—',img:'img/tg/f-impian-med.jpg'},
+ {deal:'rent',type:'factory',zone:'tebrau',zh:'1.5 层排列式工厂（冷房、货梯、置物架）',en:'1.5-storey cluster factory with cold room, cargo lift, racks',loc:'Setia Business Park 2, Bandar Dato Onn',bu:'12,000',ld:'7,200',price:'RM 11,000',per:true,ten:'—'},
+ {deal:'rent',type:'factory',sub:'light',zone:'tebrau',zh:'1.5 层排列式工厂',en:'1.5-storey cluster factory',loc:'Eco Business Park 1 (Eco Hub)',bu:'4,245',ld:'7,200',price:'RM 9,000',per:true,fl:'10 kN/m²',ten:'Freehold'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'pg',zh:'独立式工厂（全覆盖）',en:'Detached factory, fully covered',loc:'Jalan Timah, Pasir Gudang',bu:'35,577',ld:'48,787',price:'RM 1.80 psf',per:true,ten:'—'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'senai',zh:'仓库厂房（有办公室、工人宿舍）',en:'Warehouse factory with office and worker quarters',loc:'Seelong, Senai',bu:'33,500',ld:'39,000',price:'RM 58,000',per:true,ten:'—'},
+ {deal:'sale',type:'factory',zone:'senai',zh:'独立式工厂（有租客，回酬约 6.95%）',en:'Detached factory, tenanted (ROI about 6.95%)',loc:'Senai',bu:'48,500',ld:'1.2ac',price:'RM 9.5M',ten:'Leasehold'},
+ {deal:'sale',type:'factory',sub:'light',zone:'kempas',zh:'独立式工厂（4 栋，有冷房、卸货台）',en:'Detached factory, 4 blocks, cold room and loading bay',loc:'Kempas Industrial',bu:'52,475',ld:'2.1ac',price:'RM 20M',ten:'Freehold'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'tebrau',zh:'工厂（5 吨与 10 吨天车，适合钢铁业）',en:'Factory with 5-ton and 10-ton cranes, suits steel works',loc:'Tebrau Industrial',bu:'—',ld:'—',price:'RM 80,000',per:true,ten:'—'},
+ {deal:'sale',type:'factory',sub:'medium',zone:'tebrau',zh:'半独立式工厂（中工业）',en:'Semi-D factory, medium industry',loc:'Desa Cemerlang',bu:'—',ld:'—',price:'RM 7.8M',ten:'Freehold'},
+ {deal:'sale',type:'factory',zone:'pg',zh:'独立式工厂（有租客，回酬约 5.6%）',en:'Detached factory, tenanted (ROI about 5.6%)',loc:'Pasir Gudang',bu:'75,000',ld:'2.56ac',price:'RM 17.5M',ten:'Leasehold'},
+ {deal:'sale',type:'factory',zone:'pg',zh:'大型独立式工厂（有租客，回酬约 5.4%）',en:'Large detached factory, tenanted (ROI about 5.4%)',loc:'Pasir Gudang',bu:'130,000',ld:'4.55ac',price:'RM 43M',ten:'Leasehold'},
+ {deal:'sale',type:'factory',zone:'jb',zh:'独立式工厂（有租客，回酬约 5.8%）',en:'Detached factory, tenanted (ROI about 5.8%)',loc:'Tampoi',bu:'92,000',ld:'1.5ac',price:'RM 29M',ten:'Freehold'},
+ {deal:'sale',type:'factory',zone:'jb',zh:'独立式工厂（有租客至 2029）',en:'Detached factory, tenanted to 2029',loc:'Tampoi',bu:'96,000',ld:'4ac',price:'RM 46M',ten:'Freehold'},
+ {deal:'sale',type:'factory',sub:'light',zone:'jb',zh:'单层独立式工厂（角头，有宿舍）',en:'Single-storey detached factory, corner, with hostel',loc:'Bandar Uda Utama',bu:'22,000',ld:'54,385',price:'RM 11M',ten:'—'},
+ {deal:'rent',type:'factory',sub:'medium',zone:'senai',zh:'1.5 层独立式工厂（角头）',en:'1.5-storey detached factory, corner',loc:'Senai Idaman',bu:'17,660',ld:'40,085',price:'RM 32,000',per:true,ten:'—'},
+ {deal:'sale',type:'factory',zone:'ptp',zh:'三层半独立式工厂（有货梯）',en:'3-storey semi-D factory with cargo lift',loc:'Taman Perindustrian Tanjung Pelepas',bu:'6,000',ld:'7,920',price:'RM 2.2M',ten:'—'},
+ {deal:'sale',type:'factory',sub:'light',zone:'pg',zh:'独立式工厂（也可租 RM26,000）',en:'Detached factory (also for rent RM26,000)',loc:'Kota Puteri, Plentong',bu:'12,000',ld:'23,228',price:'RM 6.0M',ten:'Freehold'},
+ {deal:'rent',type:'factory',zone:'pg',zh:'排屋工厂',en:'Terrace link factory',loc:'Permas Jaya',bu:'1,600',ld:'2,040',price:'RM 4,300',per:true,ten:'—'},
+ {deal:'sale',type:'land',sub:'agri',zone:'senai',zh:'10 英亩农业地',en:'10-acre agricultural land',loc:'Senai',bu:'—',ld:'10ac',price:'RM 15.50 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'16 英亩中工业地（已转换，面大路）',en:'16-acre converted medium-industrial land, main road',loc:'Seelong, Senai',bu:'—',ld:'16ac',price:'RM 72 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'20 英亩准中工业地',en:'20-acre land zoned medium industry',loc:'Seelong, Senai',bu:'—',ld:'20ac',price:'RM 50 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'7 英亩准中工业地（IOI 工业园旁）',en:'7-acre land zoned medium industry, beside IOI Industrial Park',loc:'Desa Idaman, Senai',bu:'—',ld:'7ac',price:'RM 43 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'5 英亩中工业地（已转换）',en:'5-acre converted medium-industrial land',loc:'Desa Idaman, Senai',bu:'—',ld:'5ac',price:'RM 75 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'32 英亩中工业地（已转换）',en:'32-acre converted medium-industrial land',loc:'Indahpura, Kulai',bu:'—',ld:'32ac',price:'RM 52 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'industrial',zone:'senai',zh:'20 英亩中工业地（两张地契，可分开买）',en:'20-acre medium-industrial land, 2 titles, can buy one',loc:'Kulai',bu:'—',ld:'20ac',price:'RM 36 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'senai',zh:'17 英亩准商业地（面高速、对面 JPO）',en:'17-acre land zoned commercial, facing highway opposite JPO',loc:'Indahpura, Kulai',bu:'—',ld:'17ac',price:'RM 58 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'commercial',zone:'senai',zh:'2.3 英亩准商业地（面大路）',en:'2.3-acre land zoned commercial, main road',loc:'Kulai toll area',bu:'—',ld:'2.3ac',price:'RM 85 psf',ten:'Freehold'},
+ {deal:'sale',type:'land',sub:'residential',zone:'senai',zh:'10 英亩准住宅地（近宽柔学校）',en:'10-acre land zoned residential, near Foon Yew school',loc:'Indahpura, Kulai',bu:'—',ld:'10ac',price:'RM 38 psf',ten:'Freehold'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'pg',zh:'四层店面底楼（面大路）',en:'4-storey shoplot, ground floor, main road',loc:'Taman Cahaya Kota Puteri',bu:'1,680',ld:'—',price:'RM 4,500',per:true,ten:'—'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'tebrau',zh:'三层店面底楼',en:'3-storey shoplot, ground floor',loc:'Taman Desa Cemerlang',bu:'1,650',ld:'—',price:'RM 5,500',per:true,ten:'—'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'双层店面整栋（报馆街）',en:'2-storey shoplot, whole block',loc:'Taman Pelangi',bu:'—',ld:'—',price:'RM 15,000',per:true,ten:'—'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'jb',zh:'双层店面底楼（面大路）',en:'2-storey shoplot, ground floor, main road',loc:'Jalan Keris',bu:'1,540',ld:'—',price:'RM 9,000',per:true,ten:'—'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'tebrau',zh:'三层店面底楼（尾间，面大路）',en:'3-storey shoplot, ground floor, end lot, main road',loc:'Austin Heights',bu:'1,400',ld:'—',price:'RM 8,000',per:true,ten:'—'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'tebrau',zh:'全新三层店面底楼（面大路）',en:'Brand-new 3-storey shoplot, ground floor, main road',loc:'Bandar Dato Onn',bu:'1,540',ld:'—',price:'RM 6,500',per:true,ten:'—'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'pg',zh:'三层店面（有租客至 2028）',en:'3-storey shoplot, tenanted to 2028',loc:'Taman Rinting',bu:'—',ld:'—',price:'RM 2M',ten:'—'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'pg',zh:'三层店面（尾间，有租客）',en:'3-storey shoplot, end lot, tenanted',loc:'Taman Megah Ria',bu:'—',ld:'—',price:'RM 2.75M',ten:'—'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'jb',zh:'三层店面（有租客，回酬约 4%）',en:'3-storey shoplot, tenanted (ROI about 4%)',loc:'Nusa Bestari, Skudai',bu:'—',ld:'2,728',price:'RM 3.2M',ten:'Freehold'},
+ {deal:'rent',type:'commercial',sub:'shop',zone:'ptp',zh:'三层角头店面整栋',en:'3-storey corner shoplot, whole block',loc:'Aspira Square, Gelang Patah',bu:'—',ld:'2,380',price:'RM 23,800',per:true,ten:'—'},
+ {deal:'sale',type:'commercial',sub:'shop',zone:'tebrau',zh:'店面（成熟商业区）',en:'Shoplot in a mature commercial area',loc:'Taman Johor Jaya',bu:'—',ld:'—',price:'RM 930K',ten:'—'}
+];
+const typeName={factory:['工厂','Factory'],land:['土地','Land'],commercial:['商业','Commercial']};
+const subs={factory:{light:['轻工业','Light industry'],medium:['中工业','Medium industry'],heavy:['重工业','Heavy industry']},land:{agri:['农业地','Agricultural'],commercial:['商业地','Commercial'],industrial:['工业地','Industrial'],residential:['住宅地','Residential']},commercial:{shop:['店面','Shoplot'],tower:['商业大厦','Commercial building'],standalone:['独立商业建筑','Standalone building']}};
+const subOpts=(t,first)=>`<option value="all">${first}</option>`+Object.entries(subs[t]||{}).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]}</option>`).join('');
+const setSub=(sel,wrap,t,first)=>{sel.innerHTML=subOpts(t,first);wrap.hidden=!subs[t]};
+const zn=id=>zones.find(z=>z.id===id);
+const bi=(z,e)=>`<span class="zh">${z}</span><span class="en">${e}</span>`;
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const st={deal:'all',type:'all',sub:'all',zone:'all'};
+const $=s=>document.querySelector(s);
+
+const art=t=>{
+ if(t==='commercial')return `<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#9fc3e8"/><path d="M0 150 H320 V180 H0Z" fill="#7a8294"/><rect x="40" y="40" width="240" height="110" fill="#e6eaf3"/><rect x="40" y="40" width="240" height="10" fill="#16306f"/><g fill="#8fd3ff"><rect x="54" y="60" width="60" height="22"/><rect x="130" y="60" width="60" height="22"/><rect x="206" y="60" width="60" height="22"/><rect x="54" y="92" width="60" height="22"/><rect x="130" y="92" width="60" height="22"/><rect x="206" y="92" width="60" height="22"/></g><rect x="40" y="118" width="240" height="6" fill="#d71920"/><g fill="#5b6b8f"><rect x="54" y="128" width="60" height="22"/><rect x="130" y="128" width="60" height="22"/><rect x="206" y="128" width="60" height="22"/></g></svg>`;
+ if(t==='land')return `<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#9fc3e8"/><path d="M0 90 H320 V180 H0Z" fill="#3e7f4b"/><path d="M60 110 H270 L300 175 H30Z" fill="#c89a5b"/><path d="M60 110 H270 L274 120 H56Z" fill="#b2844a"/><path d="M110 110 V175 M165 110 V175 M220 110 V175" stroke="#fff" stroke-width="2" opacity=".7"/><rect x="220" y="62" width="60" height="26" fill="#d71920"/><rect x="247" y="88" width="5" height="22" fill="#444"/></svg>`;
+ if(t==='warehouse')return `<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#9fc3e8"/><path d="M0 140 H320 V180 H0Z" fill="#7a8294"/><rect x="50" y="70" width="220" height="74" fill="#e6eaf3"/><path d="M40 72 L160 30 L280 72Z" fill="#16306f"/><rect x="80" y="96" width="44" height="48" fill="#5b6b8f"/><rect x="138" y="96" width="44" height="48" fill="#5b6b8f"/><rect x="196" y="96" width="44" height="48" fill="#5b6b8f"/><rect x="20" y="124" width="56" height="22" rx="3" fill="#f7d117"/></svg>`;
+ return `<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#9fc3e8"/><path d="M0 140 H320 V180 H0Z" fill="#3e7f4b"/><rect x="40" y="80" width="200" height="64" fill="#e6eaf3"/><path d="M40 80 L72 52 V80 L104 52 V80 L136 52 V80 L168 52 V80 L200 52 V80 L232 52 V80Z" fill="#16306f"/><rect x="214" y="26" width="14" height="54" fill="#c3cbe0"/><rect x="214" y="34" width="14" height="6" fill="#d71920"/><rect x="62" y="104" width="46" height="40" fill="#5b6b8f"/><rect x="124" y="104" width="46" height="40" fill="#5b6b8f"/><rect x="248" y="100" width="52" height="44" fill="#dfe4f0"/><path d="M244 102 L274 84 L304 102Z" fill="#d71920"/></svg>`;
+};
+
+const ldv=v=>v.endsWith('ac')?v.slice(0,-2)+' '+bi('英亩','acres'):v+' sqft';
+function openD(i){const x=L[i],z=zn(x.zone),sb=x.sub&&subs[x.type]?subs[x.type][x.sub]:null,tn=sb?[typeName[x.type][0]+' · '+sb[0],typeName[x.type][1]+' · '+sb[1]]:typeName[x.type];
+ const msg=`你好 Derrick，我想了解这个房源：${x.loc} ${x.zh} / ${x.en}（${x.price}）`;
+ const ask=bi('请询问','Ask'),row=(k,v)=>`<tr><th>${k}</th><td>${v&&v!=='—'?v:ask}</td></tr>`;
+ const desc=x.dz?bi(x.dz,x.de):bi(`${tn[0]}，${x.deal==='sale'?'出售':'出租'}。更多资料和看房请 WhatsApp 询问。`,`${tn[1]} ${x.deal==='sale'?'for sale':'for rent'}. WhatsApp for more details or a viewing.`);
+ $('#dlg-c').innerHTML=`<div class="big">${x.img?`<img src="${x.img}" alt="">`:art(x.type)}</div><div class="db"><div class="dp">${x.price}${x.per?' <small>'+bi('/ 月','/ month')+'</small>':''}</div><div class="dt">${bi(x.zh,x.en)} · ${x.loc}</div><p class="dd">${desc}</p>
+ <table>${row(bi('价钱','Price'),x.price+(x.per?bi(' / 月',' / month'):''))}${row(bi('类型','Type'),bi(tn[0]+' · '+(x.deal==='sale'?'出售':'出租'),tn[1]+' · '+(x.deal==='sale'?'For sale':'For rent')))}${row(bi('地点','Location'),x.loc+', '+bi(z.zh+'，柔佛',z.en+', Johor'))}${row(bi('建筑面积','Built-up area'),x.bu==='—'?'':x.bu+' sqft')}${row(bi('土地面积','Land area'),x.ld==='—'?'':ldv(x.ld))}${row(bi('地契','Tenure'),x.ten)}${row(bi('电力','Power supply'),x.pw)}${row(bi('层高','Ceiling height'),x.ch)}${row(bi('承重','Floor loading'),x.fl)}</table>
+ <a class="btn gr" href="${wa(msg)}">${bi('WhatsApp 询问这个房源','WhatsApp enquiry')}</a></div>`;
+ $('#dlg').showModal();$('#dlg').scrollTop=0}
+function render(){
+ const filtered=st.deal!=='all'||st.type!=='all'||st.sub!=='all'||st.zone!=='all';
+ const all=L.filter(x=>(st.deal==='all'||x.deal===st.deal)&&(st.type==='all'||x.type===st.type)&&(st.sub==='all'||x.sub===st.sub)&&(st.zone==='all'||x.zone===st.zone));
+ let near='';if(filtered&&!all.length){const tries=[{sub:'all'},{sub:'all',zone:'all'},{sub:'all',deal:'all'},{sub:'all',deal:'all',zone:'all'}];for(const t of tries){const q={...st,...t};const m=L.filter(x=>(q.deal==='all'||x.deal===q.deal)&&(q.type==='all'||x.type===q.type)&&(q.sub==='all'||x.sub===q.sub)&&(q.zone==='all'||x.zone===q.zone));if(m.length){all.push(...m);near=bi('没有完全符合的房源，以下是相近的房源。也可以 WhatsApp 我，我帮你找。','No exact match. Here are similar listings, or WhatsApp me and I will look for you.');break}}}
+ const PER=12;all.sort((a,b)=>(b.img?1:0)-(a.img?1:0));const list=(filtered||st.showAll);const pages=Math.max(1,Math.ceil(all.length/PER));st.page=Math.min(st.page||1,pages);
+ const r=list?all.slice((st.page-1)*PER,st.page*PER):L.filter(x=>x.img).slice(0,10);
+ $('#pager').innerHTML=list&&pages>1?`<button class="pill" data-p="${st.page-1}" ${st.page<2?'disabled':''} type="button">‹</button>`+Array.from({length:pages},(_,i)=>`<button class="pill" data-p="${i+1}" aria-pressed="${i+1===st.page}" type="button">${i+1}</button>`).join('')+`<button class="pill" data-p="${st.page+1}" ${st.page>=pages?'disabled':''} type="button">›</button>`:'';
+ $('#count').innerHTML=near?bi('0 个完全符合','0 exact matches'):bi(`${all.length} 个房源`,`${all.length} listings`);$('#near').hidden=!near;{const zz=st.zone!=='all'&&zn(st.zone);$('#zchip').hidden=!zz;$('#zchip').innerHTML=zz?bi('区域：'+zz.zh,'Zone: '+zz.en)+` <button type="button" id="zclr">${bi('✕ 看全部区域','✕ All zones')}</button>`:''}$('#near').innerHTML=near;
+ $('#more').hidden=filtered||st.showAll;$('#more').innerHTML=bi(`查看全部 ${L.length} 个房源`,`See all ${L.length} listings`);
+ $('#cards').innerHTML=r.length?r.map(x=>{
+  const z=zn(x.zone),sb=x.sub&&subs[x.type]?subs[x.type][x.sub]:null,tn=sb?[typeName[x.type][0]+' · '+sb[0],typeName[x.type][1]+' · '+sb[1]]:typeName[x.type];
+  const title=`${x.loc} ${x.zh} / ${x.en}`;
+  const msg=`你好 Derrick，我想了解这个房源：${title}（${x.price}）`;
+  return `<article class="card"><button class="thumb" type="button" data-i="${L.indexOf(x)}" aria-label="Details">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:art(x.type)}<span class="badge ${x.deal}">${x.deal==='sale'?bi('出售','For sale'):bi('出租','For rent')}</span></button>
+  <div class="cb"><div class="price">${x.price}${x.per?' <small>'+bi('/ 月','/ month')+'</small>':''}</div><h3>${bi(x.zh,x.en)}</h3><div class="loc">${x.loc} · ${bi(z.zh,z.en)}</div>
+  <div class="tags">${x.bu!=='—'?`<span>${bi('建筑','Built-up')} ${x.bu} sqft</span>`:''}${x.ld!=='—'?`<span>${bi('土地','Land')} ${ldv(x.ld)}</span>`:''}${x.ten!=='—'?`<span>${x.ten}</span>`:''}</div>
+  <div class="acts"><button class="btn ol" type="button" data-i="${L.indexOf(x)}">${bi('详情','Details')}</button><a class="btn gr" href="${wa(msg)}">WhatsApp</a></div></div></article>`}).join('')
+  :`<div class="empty">${bi('这个条件暂时没有房源，WhatsApp 告诉我你的需求，我帮你找。','Nothing matches yet. Tell me on WhatsApp and I will look for you.')}</div>`;
+ document.querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deal===st.deal));
+ $('#f-type').value=st.type;setSub($('#f-sub'),$('#f-sub'),st.type,'全部细分 All');$('#f-sub').value=st.sub;$('#f-zone').value=st.zone;
+}
+
+const zopts=zones.map(z=>`<option value="${z.id}">${z.zh} ${z.en}</option>`).join('');
+$('#q-zone').insertAdjacentHTML('beforeend',zopts);
+$('#f-zone').insertAdjacentHTML('beforeend',zopts);
+$('#e-zone').insertAdjacentHTML('beforeend',zones.map(z=>`<option>${z.zh} ${z.en}</option>`).join(''));
+$('#zonelist').innerHTML=zones.map(z=>{
+ const n=L.filter(x=>x.zone===z.id).length;
+ return `<button class="zone" type="button" data-z="${z.id}"><b>${bi(z.zh,z.en)}</b><span>${bi(z.dz,z.de)}</span><i>${bi(n+' 个房源 ›',n+' listings ›')}</i></button>`}).join('');
+
+const goL=()=>{const t=$('#listings'),y=t.getBoundingClientRect().top+(window.scrollY||document.documentElement.scrollTop)-70;try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){}setTimeout(()=>{if(Math.abs(t.getBoundingClientRect().top-70)>40){document.documentElement.scrollTop=y;document.body.scrollTop=y;try{t.scrollIntoView()}catch(e){}}},700)};
+document.querySelectorAll('.zone').forEach(b=>b.addEventListener('click',()=>{Object.assign(st,{deal:'all',type:'all',sub:'all',zone:b.dataset.z,page:1});render();goL()}));
+$('#zchip').addEventListener('click',e=>{if(e.target.closest('#zclr')){st.zone='all';st.page=1;render()}});
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openD(+b.dataset.i)});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+$('#more').addEventListener('click',()=>{st.showAll=true;st.page=1;render()});
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;st.page=+b.dataset.p;render();goL()});
+document.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.deal==='all')Object.assign(st,{type:'all',sub:'all',zone:'all',showAll:false});st.page=1;st.deal=b.dataset.deal;render()}));
+$('#f-type').addEventListener('change',e=>{st.page=1;st.type=e.target.value;st.sub='all';render()});
+$('#f-sub').addEventListener('change',e=>{st.page=1;st.sub=e.target.value;render()});
+$('#q-type').addEventListener('change',e=>setSub($('#q-sub'),$('#q-subw'),e.target.value,'—'));
+$('#f-zone').addEventListener('change',e=>{st.page=1;st.zone=e.target.value;render()});
+const doQ=()=>{Object.assign(st,{page:1,deal:$('#q-deal').value,type:$('#q-type').value,sub:$('#q-subw').hidden?'all':$('#q-sub').value,zone:$('#q-zone').value});render();goL()};
+$('#q-go').addEventListener('click',doQ);$('#qs').addEventListener('submit',e=>{e.preventDefault();doQ()});
+
+document.querySelectorAll('a.wa[data-msg]').forEach(a=>a.href=wa(a.dataset.msg));
+const upd=()=>{const t=`你好 Derrick，我是 ${$('#e-name').value||'—'}。需求：${$('#e-need').value}；区域：${$('#e-zone').value}；${$('#e-more').value}`;$('#e-send').href=wa(t)};
+['#e-name','#e-need','#e-zone','#e-more'].forEach(s=>$(s).addEventListener('input',upd));
+$('#enq').addEventListener('submit',e=>e.preventDefault());
+upd();
+
+const setL=l=>{document.documentElement.dataset.l=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';$('#lang').textContent=l==='zh'?'EN':'中文';try{localStorage.setItem('jfl-lang',l)}catch(e){}};
+$('#lang').addEventListener('click',()=>setL(document.documentElement.dataset.l==='zh'?'en':'zh'));
+let saved='zh';try{saved=localStorage.getItem('jfl-lang')||'zh'}catch(e){}
+setL(saved);
+const TL=[
+ ['2012','加入房地产行业','Joined real estate'],
+ ['2013','获得“项目师傅”','Earned the title of project master'],
+ ['2015','海外销售 Top 3','Top 3 in overseas sales'],
+ ['2018','晋升项目经理','Promoted to project manager'],
+ ['2023','全新山 Top 5','Top 5 in all of Johor Bahru'],
+ ['2024','获得最高旅游奖','Top travel incentive award'],
+ ['2025','再获最高旅游奖','Top travel incentive award again'],
+ ['2026','打破纪录：单笔成交八位数（千万）','Record-breaking eight-figure single deal (RM10M+)']
+];
+$('#tl').innerHTML=TL.map((t,i)=>`<li${i===TL.length-1?' class="top"':''}><time>${t[0]}</time>${bi(t[1],t[2])}</li>`).join('');
+render();
+}
+</script>
+</body>
+</html>
